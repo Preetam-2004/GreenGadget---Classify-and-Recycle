@@ -1,1 +1,1 @@
-# GreenGadget---Classify-and-Recycle
+# GreenGadget-Classify-and-Recycle
