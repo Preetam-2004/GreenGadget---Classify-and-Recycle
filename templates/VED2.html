@@ -1,0 +1,29 @@
+{% include 'bb.html' %}
+{% block content %}
+    <center><h2>Buyer</h2></center>
+    <center>
+        <table>
+            <tr>
+                <th>Seller Name</th>
+                <th>image</th>
+                <th>time:</th>
+                <th>status</th>
+            </tr>
+            {% for d in data %}
+            <tr>
+                <td>{{ d[1] }}</td>
+                <td><img src="/static/uploads/{{d[3]}}"width="200" height="150"></td>
+                <td>{{d[7]}}</td>
+                {% if d[5] == "pending" %}
+                <td><a href="/checkp?param1={{ d[0] }}&param2={{ d[3] }}">check</a></td>
+                 {% endif %}
+                 {% if d[5] == "checked" %}
+                 <td>checked </td>
+                  {% endif %}
+                  {% if d[5] == "redeem" %}
+                  <td>coins redeemd</td>
+                   {% endif %}
+            </tr>
+            {% endfor %}
+        </table></center>
+{% endblock %}

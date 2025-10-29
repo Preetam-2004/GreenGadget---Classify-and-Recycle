@@ -1,0 +1,78 @@
+{% include 'bb.html' %}
+
+{% block content %}
+<center>    <h1>Recycling Data</h1></center>
+
+    
+    <!-- Mobile Pie Chart -->
+    <canvas id="mobileChart" width="400" height="400"></canvas>
+
+    <!-- Laptop Pie Chart -->
+    <canvas id="laptopChart" width="400" height="400"></canvas>
+
+    <!-- Tab Pie Chart -->
+    <canvas id="tabChart" width="400" height="400"></canvas>
+
+    <script>
+        // Data from Flask
+        var mobileCanRecycle = {{ mobile_can_recycle }};
+        var mobileCantRecycle = {{ mobile_cant_recycle }};
+        var laptopCanRecycle = {{ laptop_can_recycle }};
+        var laptopCantRecycle = {{ laptop_cant_recycle }};
+        var tabCanRecycle = {{ tab_can_recycle }};
+        var tabCantRecycle = {{ tab_cant_recycle }};
+
+        // Get the canvas elements
+        var mobileCanvas = document.getElementById('mobileChart');
+        var mobileCtx = mobileCanvas.getContext('2d');
+
+        var laptopCanvas = document.getElementById('laptopChart');
+        var laptopCtx = laptopCanvas.getContext('2d');
+
+        var tabCanvas = document.getElementById('tabChart');
+        var tabCtx = tabCanvas.getContext('2d');
+
+        // Draw pie chart for mobile recycling data
+        drawPieChart(mobileCtx, mobileCanRecycle, mobileCantRecycle, 'Mobile', ['Can Recycle', 'Cannot Recycle'], ['#36a2eb', '#ff6384']);
+
+        // Draw pie chart for laptop recycling data
+        drawPieChart(laptopCtx, laptopCanRecycle, laptopCantRecycle, 'Laptop', ['Can Recycle', 'Cannot Recycle'], ['#36a2eb', '#ff6384']);
+
+        // Draw pie chart for tab recycling data
+        drawPieChart(tabCtx, tabCanRecycle, tabCantRecycle, 'Tab', ['Can Recycle', 'Cannot Recycle'], ['#36a2eb', '#ff6384']);
+
+        // Function to draw pie chart
+        function drawPieChart(ctx, value1, value2, title, labels, colors) {
+            var centerX = ctx.canvas.width / 2;
+            var centerY = ctx.canvas.height / 2;
+            var radius = Math.min(ctx.canvas.width, ctx.canvas.height) / 2;
+            var total = value1 + value2;
+            var value1EndAngle = (value1 / total) * 2 * Math.PI;
+
+            // Draw value1 slice
+            ctx.beginPath();
+            ctx.moveTo(centerX, centerY);
+            ctx.arc(centerX, centerY, radius, 0, value1EndAngle);
+            ctx.fillStyle = colors[0];
+            ctx.fill();
+
+            // Draw value2 slice
+            ctx.beginPath();
+            ctx.moveTo(centerX, centerY);
+            ctx.arc(centerX, centerY, radius, value1EndAngle, 2 * Math.PI);
+            ctx.fillStyle = colors[1];
+            ctx.fill();
+
+            // Add title
+            ctx.fillStyle = 'black';
+            ctx.font = '16px Arial';
+            ctx.fillText(title, 20, 20);
+
+            // Add legend
+            ctx.font = '14px Arial';
+            ctx.fillText(labels[0] + ': ' + value1, 20, 40);
+            ctx.fillText(labels[1] + ': ' + value2, 20, 60);
+        }
+    </script>
+
+{% endblock %}

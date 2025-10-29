@@ -1,0 +1,23 @@
+{% include 'sb.html' %}
+{% block content %}
+    <center><h2>Seller</h2></center>
+    <center>
+        <table>
+            <tr>
+                <th>Buyer Name</th>
+                <th>Location</th>
+                <th>Phone No</th>
+                <th>view Location</th>
+                <th>Book Section</th>
+            </tr>
+            {% for loc in locations %}
+            <tr>
+                <td>{{ loc[1] }}</td>
+                <td>{{ loc[3] }}</td>
+                <td>{{ loc[4] }}</td>
+                <td><a href="/vb?param1={{ loc[3] }}">view on map</a></td>
+                <td><a href="/booking?param1={{ loc[1] }}">select this buyer</a></td>
+            </tr>
+            {% endfor %}
+        </table></center>
+{% endblock %}

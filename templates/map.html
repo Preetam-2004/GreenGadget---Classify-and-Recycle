@@ -1,0 +1,67 @@
+{% include 'sb.html' %}
+{% block content %}
+    <center><h2>Seller</h2></center>
+    <center>
+        <h1>Show Route on Map</h1>
+<div id="map"></div>
+                           <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAEGQITyiWHrfQlkguvuJVAywlGcUv2r8k&callback=myMap"></script> 
+<script>
+    function initMap() {
+        // Replace these location names with your actual location names
+        var sourceLocation = "{{s}}"; // Example: Source location name
+        var destLocation = "{{d}}"; // Example: Destination location name
+
+        // Initialize Geocoder
+        var geocoder = new google.maps.Geocoder();
+
+        // Geocode source location
+        geocoder.geocode({ 'address': sourceLocation }, function(results, status) {
+            if (status == google.maps.GeocoderStatus.OK) {
+                var source = results[0].geometry.location;
+
+                // Geocode destination location
+                geocoder.geocode({ 'address': destLocation }, function(results, status) {
+                    if (status == google.maps.GeocoderStatus.OK) {
+                        var destination = results[0].geometry.location;
+
+                        // Create map centered around the source location
+                        var map = new google.maps.Map(document.getElementById('map'), {
+                            center: source,
+                            zoom: 6
+                        });
+
+                        // Display the route
+                        var directionsService = new google.maps.DirectionsService();
+                        var directionsDisplay = new google.maps.DirectionsRenderer();
+                        directionsDisplay.setMap(map);
+
+                        var request = {
+                            origin: source,
+                            destination: destination,
+                            travelMode: google.maps.TravelMode.DRIVING
+                        };
+
+                        directionsService.route(request, function(response, status) {
+                            if (status == google.maps.DirectionsStatus.OK) {
+                                directionsDisplay.setDirections(response);
+                            } else {
+                                window.alert('Error fetching directions: ' + status);
+                            }
+                        });
+                    } else {
+                        window.alert('Geocode was not successful for the following reason: ' + status);
+                    }
+                });
+            } else {
+                window.alert('Geocode was not successful for the following reason: ' + status);
+            }
+        });
+    }
+    google.maps.event.addDomListener(window, 'load', initMap);
+</script>
+                              
+                           
+                        </center>
+</div>
+</center>
+{% endblock %}

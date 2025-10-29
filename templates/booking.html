@@ -1,0 +1,22 @@
+{% include 'sb.html' %}
+{% block content %}
+    <center><h2>Seller</h2>
+        <div class="container">
+            <h1>Upload a image of E-waste</h1>
+            <center>  
+              <font>
+                  <p> Upload Image </p>
+              </font>
+              <form method="post" class="upload-form" action="/book" enctype="multipart/form-data">
+                <input type="hidden" name="bname" value="{{bname}}">  
+                  <input type="file" name="image">
+                  <label for="time">time slot:</label>
+                  <input type="text" id="time" name="time" required>
+                  <div class="upload-btn">
+                    <input type="submit" value="submit">
+                </div>
+              </form>
+          </center>
+        </div>
+</center>
+{% endblock %}

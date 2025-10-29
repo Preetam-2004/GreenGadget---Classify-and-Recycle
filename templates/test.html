@@ -1,0 +1,19 @@
+{% include 'bb.html' %}
+{% block content %}
+    <center><h2>Buyer</h2></center>
+    <center>
+        <div class="container">
+            <h1>Item Details</h1>
+            <div class="item-info">
+                <h2>Item Type: {{ item_type }}</h2>
+                <h2>Item condition:{{c}}</h2>
+                <p>Product ID: {{ pid }}</p>
+                <img src="/static/uploads/{{imagename}}"width="200" height="150">
+            </div>
+            <div class="recycle-info">
+                
+            </div>
+        </div>
+</center>
+
+{% endblock %}

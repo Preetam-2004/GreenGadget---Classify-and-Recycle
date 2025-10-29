@@ -1,0 +1,17 @@
+{% include 'base.html' %}
+{% block content %}
+    <center><h2>Seller</h2></center>
+    <div class="container">
+        <h2>Login</h2>
+        <form action="/slogin" method="post">
+          <label for="username">Username:</label>
+          <input type="text" id="username" name="username" required>
+          <label for="password">Password:</label>
+          <input type="password" id="password" name="password" required>
+          <input type="submit" id="loginBtnu" value="Login">
+          <div>
+            <p>Don't have an account? <a href="/sr">create new account</a></p>
+            </div>
+        </form>
+      </div>
+{% endblock %}

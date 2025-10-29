@@ -1,0 +1,31 @@
+{% include 'sb.html' %}
+{% block content %}
+    <center><h2>Seller</h2></center>
+    <center>
+        <table>
+            <tr>
+                <th>Buyer Name</th>
+                <th>image</th>
+                <th>coins</th>
+                <th>time:</th>
+                <th>status</th>
+            </tr>
+            {% for d in data %}
+            <tr>
+                <td>{{ d[2] }}</td>
+                <td><img src="/static/uploads/{{d[3]}}"width="200" height="150"></td>
+                <td>{{ d[4] }}</td>
+                <td>{{ d[7] }}</td>
+                {% if d[5] == "pending" %}
+                <td>{{ d[5]}}</td>
+                 {% endif %}
+                 {% if d[5] == "checked" %}
+                 <td><a href="/getotp?param1={{ d[0] }}">redeem</a></td>
+                  {% endif %}
+                  {% if d[5] == "redeem" %}
+                  <td>coins redeemd</td>
+                   {% endif %}
+            </tr>
+            {% endfor %}
+        </table></center>
+{% endblock %}
